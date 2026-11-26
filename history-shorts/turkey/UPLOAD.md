@@ -17,7 +17,7 @@
 
 **Tags:** turkey history, türkiye history, history of turkey, gobekli tepe, hittites, hattusa, constantinople, hagia sophia, ottoman empire, suleiman the magnificent, ataturk, istanbul, turkey in 60 seconds, history shorts
 
-**Settings:** not made for kids · altered/synthetic content: normally *No* (stylised animation, synthetic narrator who isn't a real person), answer it yourself · Education · English · upload `turkey.srt` · comments on · **Schedule: 22 November 2026, 5:00 PM**.
+**Settings:** not made for kids · altered/synthetic content: normally *No* (stylised animation, synthetic narrator who isn't a real person), answer it yourself · Education · English · upload `turkey.srt` · comments on · **Schedule: 28 November 2026, 5:00 PM**.
 
 **Pinned comment**
 > Göbekli Tepe is about 11,600 years old 🪨 Have you tried Turkish tea? Which country next?

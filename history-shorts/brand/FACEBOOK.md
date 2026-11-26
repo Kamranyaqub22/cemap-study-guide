@@ -80,7 +80,7 @@ Sources: Britannica, INEGI. Animation, music and narration made in code.
 Tenochtitlan was built on an island in a lake 🏝️ Have you been to Mexico? Which country next?
 ```
 
-## France — `france/france.mp4` · `france/france.srt` · **21 Nov 2026, 5:00 PM**
+## France — `france/france.mp4` · `france/france.srt` · **27 Nov 2026, 5:00 PM**
 
 **Caption**
 ```
@@ -100,7 +100,7 @@ Sources: UNESCO, Britannica, Château de Versailles, INSEE, UN Tourism. Animatio
 The Chauvet cave paintings are over 36,000 years old 🔥 Which print is your favourite? Which country next?
 ```
 
-## Turkey — `turkey/turkey.mp4` · `turkey/turkey.srt` · **22 Nov 2026, 5:00 PM**
+## Turkey — `turkey/turkey.mp4` · `turkey/turkey.srt` · **28 Nov 2026, 5:00 PM**
 
 **Caption**
 ```

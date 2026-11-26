@@ -17,7 +17,7 @@
 
 **Tags:** france history, history of france, chauvet cave, julius caesar, charlemagne, joan of arc, versailles, bastille, french revolution, eiffel tower, france in 60 seconds, history shorts
 
-**Settings:** not made for kids · altered/synthetic content: normally *No* (stylised animation, synthetic narrator who isn't a real person), answer it yourself · Education · English · upload `france.srt` · comments on · **Schedule: 21 November 2026, 5:00 PM**.
+**Settings:** not made for kids · altered/synthetic content: normally *No* (stylised animation, synthetic narrator who isn't a real person), answer it yourself · Education · English · upload `france.srt` · comments on · **Schedule: 27 November 2026, 5:00 PM**.
 
 **Pinned comment**
 > The Chauvet cave paintings are over 36,000 years old 🔥 Which print is your favourite? Which country next?
