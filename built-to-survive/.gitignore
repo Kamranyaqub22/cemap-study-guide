@@ -5,5 +5,7 @@ __pycache__/
 # heavy / regenerable
 output/
 build/
-assets/cache/
+assets/cache/*
+# Poly Haven downloads are committed (15 MB, CC0) so a fresh clone renders offline
+!assets/cache/polyhaven/
 *.blend1

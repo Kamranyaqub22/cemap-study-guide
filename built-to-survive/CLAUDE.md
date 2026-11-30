@@ -58,3 +58,5 @@ output/             MP4s and stills (ignored); build/ holds intermediates (ignor
 - `.venv/bin/python pipeline/check_env.py`: tool check.
 - `.venv/bin/python pipeline/caption_test.py 001-candle-lighthouse`: voice → timings → ASS → test MP4 (Phase 1).
 - `sh library/environments/render_test.sh`: Phase 2 night and day test shots.
+- `sh render_test_mac.sh [frames]`: render-speed test on the owner's Mac (Metal); see `MAC_RENDER_TEST.md`.
+- `blend/test_{night,day}.blend`: saved Phase 2 scenes (regenerate with `test_shot.py -- --tod night --out blend --save-only`). Poly Haven files in `assets/cache/polyhaven/` are committed so a fresh clone renders offline.
