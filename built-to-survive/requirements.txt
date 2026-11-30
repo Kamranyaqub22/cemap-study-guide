@@ -1,0 +1,4 @@
+faster-whisper
+elevenlabs
+python-dotenv
+pillow

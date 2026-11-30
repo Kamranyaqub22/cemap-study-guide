@@ -1,0 +1,297 @@
+{
+  "id": "001-candle-lighthouse",
+  "title": "How a Candle Becomes a Lighthouse",
+  "character": "sailor",
+  "environment": "ocean_night",
+  "accent_color": "#FFB347",
+  "stages": [
+    {
+      "id": "hook",
+      "beat": "hook",
+      "voiceover": "If you're a sailor at night, the rocks are invisible.",
+      "scene": "ship-near-rocks",
+      "camera": {
+        "move": "push_in",
+        "from": "wide",
+        "to": "medium"
+      },
+      "animations": [
+        {
+          "type": "waves",
+          "intensity": 0.6
+        }
+      ],
+      "sfx": [
+        "waves",
+        "wind-low",
+        "wood-creak"
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "bonfire",
+      "beat": "stage1",
+      "voiceover": "So someone lights a fire on the cliff. Now you can see the coast.",
+      "scene": "cliff-bonfire",
+      "camera": {
+        "move": "orbit",
+        "degrees": 6
+      },
+      "animations": [
+        {
+          "type": "catch_fire",
+          "target": "bonfire"
+        },
+        {
+          "type": "light_spill",
+          "target": "sea"
+        }
+      ],
+      "sfx": [
+        "fire-whoosh",
+        "crackle"
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "tower-on-rock",
+      "beat": "stage2",
+      "voiceover": "But the deadliest rocks are miles out at sea. So you build a tower right on top of them.",
+      "scene": "eddystone-rock",
+      "camera": {
+        "move": "crane_up",
+        "from": "cliff",
+        "to": "aerial-sea"
+      },
+      "animations": [
+        {
+          "type": "assemble_piece_by_piece",
+          "target": "wooden_tower_1",
+          "material": "wood"
+        }
+      ],
+      "sfx": [
+        "wood-thud"
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "storm",
+      "beat": "stage3",
+      "voiceover": "Then a storm hits. In one night, the tower is gone, and its builder with it.",
+      "scene": "eddystone-rock-storm",
+      "camera": {
+        "move": "push_in",
+        "shake": 0.2
+      },
+      "animations": [
+        {
+          "type": "waves",
+          "intensity": 1.0
+        },
+        {
+          "type": "swept_away_by_wave",
+          "target": "wooden_tower_1"
+        }
+      ],
+      "sfx": [
+        "storm-wind",
+        "big-wave",
+        "wood-crash"
+      ],
+      "physics_moment": true,
+      "hold": 1.0
+    },
+    {
+      "id": "rebuild-fire",
+      "beat": "stage4",
+      "voiceover": "So you build it again. Stronger. It lasts forty-seven years, until one candle spark sets the roof on fire.",
+      "scene": "eddystone-rock",
+      "camera": {
+        "move": "orbit",
+        "degrees": 15
+      },
+      "animations": [
+        {
+          "type": "rise_from_ground",
+          "target": "wooden_tower_2"
+        },
+        {
+          "type": "timelapse_sky"
+        },
+        {
+          "type": "catch_fire",
+          "target": "wooden_tower_2.roof"
+        }
+      ],
+      "sfx": [
+        "wood-thud",
+        "timelapse-whoosh",
+        "crackle"
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "oak-tree",
+      "beat": "surprising_fact",
+      "voiceover": "So an engineer studies an oak tree. Wide base. Heavy bottom. Storms bend around it.",
+      "scene": "cutaway-white",
+      "camera": {
+        "move": "push_in",
+        "from": "medium",
+        "to": "close"
+      },
+      "animations": [
+        {
+          "type": "cutaway_transparent",
+          "target": "oak_trunk"
+        },
+        {
+          "type": "morph_outline",
+          "from": "oak_trunk",
+          "to": "smeaton_profile"
+        }
+      ],
+      "sfx": [
+        "magic-shimmer"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "dovetail",
+      "beat": "stage5",
+      "voiceover": "He builds it in granite, and every stone locks into the next, like a jigsaw.",
+      "scene": "eddystone-rock",
+      "camera": {
+        "move": "orbit",
+        "degrees": 40
+      },
+      "animations": [
+        {
+          "type": "fly_in_and_lock",
+          "target": "granite_dovetail_courses"
+        }
+      ],
+      "sfx": [
+        "stone-lock"
+      ],
+      "surprising_fact": true,
+      "hold": 2.0
+    },
+    {
+      "id": "fresnel",
+      "beat": "stage5",
+      "voiceover": "But the flame is still too weak. So a lens made of glass rings bends it into one beam, visible twenty miles away.",
+      "scene": "lantern-room",
+      "camera": {
+        "move": "push_in",
+        "from": "lens",
+        "to": "beam-out"
+      },
+      "animations": [
+        {
+          "type": "assemble_piece_by_piece",
+          "target": "fresnel_lens"
+        },
+        {
+          "type": "beam_on",
+          "target": "lighthouse_beam"
+        }
+      ],
+      "sfx": [
+        "glass-clink",
+        "beam-whoosh"
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "characteristics",
+      "beat": "final_form",
+      "voiceover": "And it spins. Every lighthouse flashes its own pattern, so you know exactly where you are.",
+      "scene": "coastline-three-lighthouses",
+      "camera": {
+        "move": "aerial_pull_back"
+      },
+      "animations": [
+        {
+          "type": "rotating_beam",
+          "targets": [
+            "lh_a",
+            "lh_b",
+            "lh_c"
+          ],
+          "patterns": [
+            "Fl(1)10s",
+            "Fl(2)10s",
+            "Oc 6s"
+          ]
+        }
+      ],
+      "sfx": [
+        "wind-low"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "loop",
+      "beat": "loop",
+      "voiceover": "Because without it, at night…",
+      "scene": "ship-near-rocks",
+      "camera": {
+        "move": "match_to_start_frame"
+      },
+      "animations": [
+        {
+          "type": "light_off",
+          "target": "lighthouse_beam"
+        }
+      ],
+      "sfx": [
+        "light-off-thunk",
+        "waves"
+      ],
+      "loop_to": "hook",
+      "hold": 0.0
+    }
+  ],
+  "facts_to_verify": [
+    {
+      "claim": "The first Eddystone tower, by Henry Winstanley, was lit in 1698 and swept away in the Great Storm of 1703 with Winstanley on it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eddystone_Lighthouse"
+      ],
+      "verified": false
+    },
+    {
+      "claim": "Rudyerd's wooden tower stood 47 years and burned in December 1755, probably from a candle spark.",
+      "sources": [
+        "https://trinityhouse.co.uk/lighthouses-and-lightvessels/eddystone-lighthouse"
+      ],
+      "verified": false
+    },
+    {
+      "claim": "John Smeaton modelled his 1759 tower on an oak tree and dovetailed the granite blocks together.",
+      "sources": [
+        "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eddystone-lighthouse"
+      ],
+      "verified": false
+    },
+    {
+      "claim": "The first Fresnel lens was lit at Cordouan, France, on 25 July 1823 and was visible more than 20 miles out.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/717348-first-fresnel-lens-in-a-lighthouse",
+        "https://www.nps.gov/caha/learn/historyculture/fresnellens.htm"
+      ],
+      "verified": false
+    },
+    {
+      "claim": "Each lighthouse's unique flash pattern is called its 'characteristic' and tells sailors which light they are seeing.",
+      "sources": [
+        "https://www.nps.gov/articles/fresnel-lens.htm"
+      ],
+      "verified": false
+    }
+  ],
+  "notes": "The opening bonfire beat is a general simplification (early lights were open fires), not a claim about Eddystone.",
+  "music": "tension-low"
+}
