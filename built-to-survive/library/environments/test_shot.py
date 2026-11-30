@@ -2,7 +2,7 @@
 
     xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --python library/environments/test_shot.py -- \
         --tod night [--preview] [--frames 150] [--still 75] [--out build/look/night]
---still N renders only frame N (fast look checks). --save writes the .blend for inspection.
+--still N renders only frame N (fast look checks). --start N resumes an interrupted render. --save writes the .blend for inspection.
 """
 import argparse
 import sys
@@ -25,6 +25,7 @@ ap.add_argument("--tod", default="night", choices=["night", "day"])
 ap.add_argument("--frames", type=int, default=150)
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--still", type=int, default=0)
+ap.add_argument("--start", type=int, default=1, help="resume: first frame to render")
 ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--out", default="")
 ap.add_argument("--save", action="store_true")
@@ -46,7 +47,7 @@ print(f"BUILD {time.time() - t_build:.1f}s")
 if a.save:
     bpy.ops.wm.save_as_mainfile(filepath=str(out / f"test_{a.tod}.blend"))
 
-frames = [a.still] if a.still else list(range(1, a.frames + 1, 3 if a.preview else 1))
+frames = [a.still] if a.still else list(range(a.start, a.frames + 1, 3 if a.preview else 1))
 times = []
 for f in frames:
     scene.frame_set(f)
