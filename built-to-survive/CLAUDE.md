@@ -5,8 +5,9 @@
 **Channel:** 60–80 s vertical 3D Shorts. Every title follows the pattern **"How a [ordinary thing] Becomes a [life-saving thing]"**. Never change that pattern, and never put emoji or hashtags in the title.
 
 ## Build status (approve each phase before starting the next)
-- Phase 0 setup: done. Phase 1 voice + captions: done. Phase 2 look (ocean_night test shot): **waiting for the owner's approval**.
-- Do NOT start Phase 3+ until the owner approves the Phase 2 look. Every video inherits it.
+- Phase 0 setup: done. Phase 1 voice + captions: done. Phase 2 look: done (owner asked to go ahead with Video 1).
+- Phases 3-5 for Video 1: built (library, script-to-scenes, mix, `make_video.py`). Phase 6 QC and Phase 7 (Video 2) next.
+- Not built yet: the reusable character rig (Video 1 shows no person); Phase 3 showreel.
 
 ## Retention rules (all ten, every video)
 1. Transformation title: "How a X Becomes a Y".
@@ -57,6 +58,10 @@ output/             MP4s and stills (ignored); build/ holds intermediates (ignor
 ## Commands
 - `.venv/bin/python pipeline/check_env.py`: tool check.
 - `.venv/bin/python pipeline/caption_test.py 001-candle-lighthouse`: voice → timings → ASS → test MP4 (Phase 1).
+- `.venv/bin/python make_video.py 001-candle-lighthouse [--preview] [--budget-min 110]`: the whole video. Preview = 25% size, every 3rd frame. Rendering resumes from frames on disk, so long renders run in chunks.
+- One stage only: `xvfb-run -a -s "-screen 0 1280x1024x24" blender -b --python pipeline/build_scene.py -- 001-candle-lighthouse storm --preview --still 60`.
+- Scenes: `library/scenes/<video>.py` registers builders under the script's `scene` names; `ctx.at("word")` gives the frame a word is spoken, so upgrades land on the narration. SFX names must exist in `pipeline/sfx.py` CATALOG (ElevenLabs sound generation, cached in `audio/sfx/`).
+- Render cost: about 18 s/frame at 1080x1920, 8 samples, on the 4-core cloud CPU (~11 h per video). Much faster on a GPU/Mac.
 - `sh library/environments/render_test.sh`: Phase 2 night and day test shots.
 - `sh render_test_mac.sh [frames]`: render-speed test on the owner's Mac (Metal); see `MAC_RENDER_TEST.md`.
 - `blend/test_{night,day}.blend`: saved Phase 2 scenes (regenerate with `test_shot.py -- --tod night --out blend --save-only`). Poly Haven files in `assets/cache/polyhaven/` are committed so a fresh clone renders offline.
