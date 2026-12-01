@@ -19,6 +19,12 @@ ASSETS = {
     "dark_rock_02": ("texture", "1k"),                        # reef rocks
     "medieval_wood": ("texture", "1k"),                       # ship hull planks
     "brown_planks_04": ("texture", "1k"),                     # deck
+    # Video 1 additions
+    "kloofendal_overcast_puresky": ("hdri", "2k"),            # storm sky
+    "qwantani_dusk_2_puresky": ("hdri", "2k"),                # time-lapse dusk
+    "aerial_grass_rock": ("texture", "1k"),                   # cliff tops, headlands
+    "cliff_side": ("texture", "1k"),                          # cliff faces
+    "granite_wall": ("texture", "1k"),                        # Smeaton's granite blocks
 }
 MAPS = {"Diffuse": "diff", "nor_gl": "nor_gl", "Rough": "rough"}
 

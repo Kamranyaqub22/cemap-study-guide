@@ -119,10 +119,24 @@ def fog_group():
 
 
 def set_fog(scene, color, density, start=0.0):
+    """Fog lives in scene custom properties (the VIEW_LAYER attribute falls back to the scene),
+    so it can be keyframed with key_fog() for time-lapses and storms."""
     vl = bpy.context.view_layer
-    vl["fog_color"] = list(color) + ([1.0] if len(color) == 3 else [])
-    vl["fog_density"] = float(density)
-    vl["fog_start"] = float(start)
+    for k in ("fog_color", "fog_density", "fog_start"):
+        if k in vl:
+            del vl[k]
+    scene["fog_color"] = list(color)[:3] + [1.0]
+    scene["fog_density"] = float(density)
+    scene["fog_start"] = float(start)
+
+
+def key_fog(scene, frame, color=None, density=None):
+    if color is not None:
+        scene["fog_color"] = list(color)[:3] + [1.0]
+        scene.keyframe_insert('["fog_color"]', frame=frame)
+    if density is not None:
+        scene["fog_density"] = float(density)
+        scene.keyframe_insert('["fog_density"]', frame=frame)
 
 
 def finish_with_fog(mat, shader_socket, loc=(400, 0)):
@@ -145,7 +159,7 @@ def new_material(name):
 
 
 def pbr_material(name, tex, scale=1.0, tint=(1, 1, 1, 1), rough_mult=1.0, normal_strength=1.0,
-                 box=True, rotate_z=0.0, bump_from_diffuse=0.0, fog=True):
+                 box=True, rotate_z=0.0, bump_from_diffuse=0.0, fog=True, saturation=1.0):
     """Principled material from a Poly Haven texture set (diff/nor_gl/rough), box-projected."""
     mat = new_material(name)
     nt = mat.node_tree
@@ -175,7 +189,13 @@ def pbr_material(name, tex, scale=1.0, tint=(1, 1, 1, 1), rough_mult=1.0, normal
     tintn = _n(nt, "ShaderNodeMix", (-500, 300), data_type="RGBA", blend_type="MULTIPLY")
     tintn.inputs["Factor"].default_value = 1.0
     tintn.inputs[7].default_value = tint
-    nt.links.new(diff.outputs["Color"], tintn.inputs[6])
+    if saturation != 1.0:
+        hs = _n(nt, "ShaderNodeHueSaturation", (-650, 450))
+        hs.inputs["Saturation"].default_value = saturation
+        nt.links.new(diff.outputs["Color"], hs.inputs["Color"])
+        nt.links.new(hs.outputs["Color"], tintn.inputs[6])
+    else:
+        nt.links.new(diff.outputs["Color"], tintn.inputs[6])
     nt.links.new(tintn.outputs[2], bsdf.inputs["Base Color"])
     rm = _n(nt, "ShaderNodeMath", (-500, 0), operation="MULTIPLY", use_clamp=True)
     rm.inputs[1].default_value = rough_mult
@@ -289,3 +309,152 @@ def look_at(obj, target):
 
 def deg(v):
     return math.radians(v)
+
+
+# ------------------------------------------------------------ easing ----
+def ease_in_out(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * u * (u * (u * 6 - 15) + 10)
+
+
+def ease_out(u):
+    u = min(1.0, max(0.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def ease_in(u):
+    u = min(1.0, max(0.0, u))
+    return u ** 3
+
+
+def back_out(u, s=1.70158):
+    """Overshoot then settle: the 'lock into place' curve (only for things snapping in)."""
+    u = min(1.0, max(0.0, u)) - 1
+    return u * u * ((s + 1) * u + s) + 1
+
+
+def lerp(a, b, t):
+    try:
+        return type(a)(x + (y - x) * t for x, y in zip(a, b))
+    except TypeError:
+        return a + (b - a) * t
+
+
+def animate(target, path, f0, f1, v0, v1, curve=ease_in_out, step=1, index=-1, owner=None):
+    """Bake any easing curve into LINEAR keys from frame f0 to f1 (inclusive).
+
+    `target` is the struct holding `path`; `owner` is the ID whose fcurves get the keys (defaults
+    to target). Values can be floats or vectors."""
+    f0, f1 = int(round(f0)), int(round(f1))
+    frames = list(range(f0, f1 + 1, max(1, step)))
+    if frames[-1] != f1:
+        frames.append(f1)
+    for f in frames:
+        u = 0.0 if f1 == f0 else (f - f0) / (f1 - f0)
+        val = lerp(v0, v1, curve(u)) if not isinstance(v0, tuple) else lerp(tuple(v0), tuple(v1), curve(u))
+        setattr(target, path, val)
+        target.keyframe_insert(data_path=path, frame=f, index=index)
+    owner = owner or target
+    ad = getattr(owner, "animation_data", None)
+    if ad and ad.action:
+        for fc in _fcurves(ad.action):
+            if fc.data_path.endswith(path):
+                for kp in fc.keyframe_points:
+                    if f0 <= kp.co[0] <= f1:
+                        kp.interpolation = "LINEAR"
+
+
+def key_hidden(obj, until=None, after=None):
+    """Hide an object before frame `until` and/or from frame `after` on (CONSTANT keys)."""
+    def k(f, v):
+        obj.hide_render = v
+        obj.hide_viewport = v
+        obj.keyframe_insert("hide_render", frame=f)
+        obj.keyframe_insert("hide_viewport", frame=f)
+    if until is not None:
+        k(-1000, True)
+        k(int(until), False)
+    if after is not None:
+        has = any(fc.data_path == "hide_render" for fc in fcurves(obj))
+        if until is None and not has:
+            k(-1000, False)
+        k(int(after), True)
+    for fc in fcurves(obj):
+        if fc.data_path.startswith("hide_"):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
+
+# ------------------------------------------------------------ geometry ----
+def lathe(name, profile, segments=32, cap_bottom=True, cap_top=True, smooth=True):
+    """Revolve a profile [(radius, z), ...] (bottom to top) around Z into a mesh object."""
+    import bmesh
+    bm = bmesh.new()
+    rings = []
+    for r, z in profile:
+        ring = []
+        for i in range(segments):
+            a = math.tau * i / segments
+            ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), z)))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(segments):
+            j = (i + 1) % segments
+            bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+    if cap_bottom and profile[0][0] > 1e-4:
+        bm.faces.new(list(reversed(rings[0])))
+    if cap_top and profile[-1][0] > 1e-4:
+        bm.faces.new(rings[-1])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = smooth
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def box(name, size, location=(0, 0, 0), rotation=(0, 0, 0), mat=None, parent=None, bevel=0.0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=location, rotation=rotation)
+    o = bpy.context.object
+    o.name = name
+    o.scale = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel:
+        m = o.modifiers.new("Bevel", "BEVEL")
+        m.width = bevel
+        m.segments = 2
+    if mat:
+        o.data.materials.append(mat)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def empty(name, location=(0, 0, 0), parent=None):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(e)
+    e.location = location
+    if parent:
+        e.parent = parent
+    return e
+
+
+def glow_material(name, color, strength=5.0, alpha_facing=True):
+    """Additive-looking emissive (beams, flames' halo, flashes). Transparent where seen edge-on."""
+    mat = new_material(name)
+    mat.surface_render_method = "BLENDED"
+    nt = mat.node_tree
+    em = _n(nt, "ShaderNodeEmission", (-200, 100))
+    em.inputs["Color"].default_value = color
+    em.inputs["Strength"].default_value = strength
+    tr = _n(nt, "ShaderNodeBsdfTransparent", (-200, -100))
+    add = _n(nt, "ShaderNodeAddShader", (0, 0))
+    nt.links.new(em.outputs[0], add.inputs[0])
+    nt.links.new(tr.outputs[0], add.inputs[1])
+    out = _n(nt, "ShaderNodeOutputMaterial", (200, 0))
+    nt.links.new(add.outputs[0], out.inputs["Surface"])
+    mat["strength_node"] = em.name
+    return mat

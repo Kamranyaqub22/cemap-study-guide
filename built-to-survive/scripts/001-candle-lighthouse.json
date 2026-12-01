@@ -48,6 +48,7 @@
         }
       ],
       "sfx": [
+        "waves",
         "fire-whoosh",
         "crackle"
       ],
@@ -71,6 +72,7 @@
         }
       ],
       "sfx": [
+        "waves",
         "wood-thud"
       ],
       "hold": 1.2
@@ -96,6 +98,7 @@
       ],
       "sfx": [
         "storm-wind",
+        "thunder",
         "big-wave",
         "wood-crash"
       ],
@@ -105,7 +108,7 @@
     {
       "id": "rebuild-fire",
       "beat": "stage4",
-      "voiceover": "So you build it again. Stronger. It lasts forty-seven years, until one candle spark sets the roof on fire.",
+      "voiceover": "So you build it again. Stronger. It lasts forty-seven years. Then a spark, probably from a candle, sets the roof on fire.",
       "scene": "eddystone-rock",
       "camera": {
         "move": "orbit",
@@ -127,7 +130,8 @@
       "sfx": [
         "wood-thud",
         "timelapse-whoosh",
-        "crackle"
+        "crackle",
+        "fire-whoosh"
       ],
       "hold": 1.0
     },
@@ -153,14 +157,16 @@
         }
       ],
       "sfx": [
-        "magic-shimmer"
+        "magic-shimmer",
+        "stone-morph",
+        "wind-whoosh"
       ],
       "hold": 0.8
     },
     {
       "id": "dovetail",
       "beat": "stage5",
-      "voiceover": "He builds it in granite, and every stone locks into the next, like a jigsaw.",
+      "voiceover": "Here's the clever part. He builds the outside in granite. Every block locks into the next, like a jigsaw.",
       "scene": "eddystone-rock",
       "camera": {
         "move": "orbit",
@@ -173,7 +179,10 @@
         }
       ],
       "sfx": [
-        "stone-lock"
+        "waves",
+        "stone-thud",
+        "stone-lock",
+        "stone-lock-final"
       ],
       "surprising_fact": true,
       "hold": 2.0
@@ -181,7 +190,7 @@
     {
       "id": "fresnel",
       "beat": "stage5",
-      "voiceover": "But the flame is still too weak. So a lens made of glass rings bends it into one beam, visible twenty miles away.",
+      "voiceover": "But the flame is still too weak. So a lens of glass rings bends it into one beam. You see it twenty miles away.",
       "scene": "lantern-room",
       "camera": {
         "move": "push_in",
@@ -199,6 +208,7 @@
         }
       ],
       "sfx": [
+        "wind-low",
         "glass-clink",
         "beam-whoosh"
       ],
@@ -207,7 +217,7 @@
     {
       "id": "characteristics",
       "beat": "final_form",
-      "voiceover": "And it spins. Every lighthouse flashes its own pattern, so you know exactly where you are.",
+      "voiceover": "And it spins. Nearby lighthouses flash different patterns. So you know exactly where you are.",
       "scene": "coastline-three-lighthouses",
       "camera": {
         "move": "aerial_pull_back"
@@ -228,6 +238,7 @@
         }
       ],
       "sfx": [
+        "waves",
         "wind-low"
       ],
       "hold": 0.8
@@ -247,8 +258,8 @@
         }
       ],
       "sfx": [
-        "light-off-thunk",
-        "waves"
+        "waves",
+        "light-off-thunk"
       ],
       "loop_to": "hook",
       "hold": 0.0
@@ -260,36 +271,53 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Eddystone_Lighthouse"
       ],
-      "verified": false
+      "verified": true,
+      "checked": "2026-12-01",
+      "evidence": "Winstanley lit 14 Nov 1698; tower erased by the Great Storm of 8 Dec 1703 (N.S.) with Winstanley on it."
     },
     {
       "claim": "Rudyerd's wooden tower stood 47 years and burned in December 1755, probably from a candle spark.",
       "sources": [
+        "https://en.wikipedia.org/wiki/Eddystone_Lighthouse",
         "https://trinityhouse.co.uk/lighthouses-and-lightvessels/eddystone-lighthouse"
       ],
-      "verified": false
+      "verified": true,
+      "checked": "2026-12-01",
+      "evidence": "Rudyerd's light first shone 8 Aug 1708; the lantern top caught fire 2 Dec 1755, 'probably through a spark from one of the candles' (or a chimney fracture) - narration says 'probably'. 1708-1755 = 47 years."
     },
     {
       "claim": "John Smeaton modelled his 1759 tower on an oak tree and dovetailed the granite blocks together.",
       "sources": [
+        "https://en.wikipedia.org/wiki/Eddystone_Lighthouse",
+        "https://en.wikipedia.org/wiki/Smeaton%27s_Tower",
         "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eddystone-lighthouse"
       ],
-      "verified": false
+      "verified": true,
+      "checked": "2026-12-01",
+      "evidence": "Smeaton modelled the tower on an oak tree; granite blocks joined with dovetail joints and marble dowels. Outside and foundations granite, Portland stone inside - narration says 'the outside in granite'."
     },
     {
       "claim": "The first Fresnel lens was lit at Cordouan, France, on 25 July 1823 and was visible more than 20 miles out.",
       "sources": [
+        "https://en.wikipedia.org/wiki/Cordouan_Lighthouse",
+        "https://en.wikipedia.org/wiki/Fresnel_lens",
         "https://www.guinnessworldrecords.com/world-records/717348-first-fresnel-lens-in-a-lighthouse",
         "https://www.nps.gov/caha/learn/historyculture/fresnellens.htm"
       ],
-      "verified": false
+      "verified": true,
+      "checked": "2026-12-01",
+      "evidence": "First lighthouse Fresnel lens lit at Cordouan 25 Jul 1823; visible to the horizon, more than 32 km (20 mi) out."
     },
     {
       "claim": "Each lighthouse's unique flash pattern is called its 'characteristic' and tells sailors which light they are seeing.",
       "sources": [
+        "https://en.wikipedia.org/wiki/Fresnel_lens",
+        "https://en.wikipedia.org/wiki/Light_characteristic",
         "https://www.nps.gov/articles/fresnel-lens.htm"
       ],
-      "verified": false
+      "verified": true,
+      "checked": "2026-12-01",
+      "evidence": "A light characteristic (colour, frequency, pattern) lets mariners identify which light they see; rotating lens panels make the periodic flashes. Narration says 'nearby lighthouses flash different patterns' rather than 'every lighthouse is unique'."
     }
   ],
   "notes": "The opening bonfire beat is a general simplification (early lights were open fires), not a claim about Eddystone.",

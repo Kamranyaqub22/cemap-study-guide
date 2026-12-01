@@ -138,3 +138,28 @@ def build(scene, center=(0, 0), count=6, spread=6.0, seed=3, max_height=1.4, foa
             f.data.materials.append(fmat)
             f.visible_shadow = False
     return rocks
+
+
+def eddystone_rock(scene, center=(0, 0), seed=11, foam=True):
+    """The lighthouse rock: one broad main rock whose crown sits just above the waves (z ~ 0.9),
+    with a few jagged outliers. The tower's foot goes at (center, 0.6)."""
+    rng = random.Random(seed)
+    mat = rock_material("EddystoneRock")
+    fmat = foam_ring_material() if foam else None
+    cx, cy = center
+    rocks = [_rock("Eddystone", (cx, cy, -0.9), 5.2, 1.8, rng, mat)]
+    for i in range(6):
+        a = rng.uniform(0, math.tau)
+        r = rng.uniform(5.5, 10.0)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        rad = rng.uniform(0.8, 1.8)
+        rocks.append(_rock(f"EdOut{i}", (x, y, -0.7), rad, rng.uniform(0.9, 1.6), rng, mat))
+    if foam:
+        for i, rk in enumerate(rocks):
+            s = 5.2 * 4.0 if i == 0 else 6.0
+            bpy.ops.mesh.primitive_plane_add(size=s, location=(rk.location.x, rk.location.y, 0.3))
+            f = bpy.context.object
+            f.name = f"EdFoam{i}"
+            f.data.materials.append(fmat)
+            f.visible_shadow = False
+    return rocks
