@@ -400,28 +400,38 @@ def lantern_room(scene, ctx):
     f_beam = ctx.at("beam") - 2
     gm = lens["material"]
     b = gm.node_tree.nodes[gm["bsdf"]]
-    core.animate(b.inputs["Emission Strength"], "default_value", f_beam - 6, f_beam + 6, 0.0, 3.5, owner=gm.node_tree)
+    core.animate(b.inputs["Emission Strength"], "default_value", f_beam - 6, f_beam + 6, 0.0, 0.6, owner=gm.node_tree)
     fl = flame["light"]
-    core.animate(fl.data, "energy", f_beam - 6, f_beam + 6, 25.0, 900.0, curve=core.ease_out)
+    core.animate(fl.data, "energy", f_beam - 6, f_beam + 6, 25.0, 70.0, curve=core.ease_out)
+    # soft warm fill so the inside of the lantern reads before the lamp brightens
+    fill = bpy.data.lights.new("LanternFill", "POINT")
+    fill.energy, fill.color, fill.shadow_soft_size = 18.0, (1.0, 0.78, 0.5), 0.6
+    fo = bpy.data.objects.new("LanternFill", fill)
+    scene.collection.objects.link(fo)
+    fo.location = tuple(center + Vector((-0.4, -0.3, 0.7)))
     beam, piv = lighthouses.beam(scene, tuple(center), heading=55, length=420, r0=0.55, r1=17, pitch=-0.6,
                                  strength=2.0)
     beam.scale = (1, 1, 0.001)
-    core.animate(beam, "scale", f_beam, f_beam + 14, (0.4, 0.4, 0.001), (1, 1, 1), curve=core.ease_out)
-    core.key_hidden(beam, until=f_beam)
+    # inside the lantern the camera would look straight down the cone (white-out), so the lamp brightens
+    # on "beam" and the beam itself shoots out once the camera has backed out through the glass
+    f_out_word = ctx.at("You")
+    f_reveal = f_beam + 4 + int(0.22 * (f_out_word - f_beam - 4))
+    core.animate(beam, "scale", f_reveal, f_reveal + 14, (0.4, 0.4, 0.001), (1, 1, 1), curve=core.ease_out)
+    core.key_hidden(beam, until=f_reveal)
     core.animate(piv, "rotation_euler", f_beam, ctx.n, (0, 0, math.radians(-55)), (0, 0, math.radians(-75)),
                  curve=lambda u: u)
     c = center
     f_out = ctx.at("You")
     moves.camera_path(scene, [
-        {"pos": tuple(c + Vector((-1.05, -0.75, 0.12))), "target": tuple(c + Vector((0, 0, -0.05))), "lens": 26},
-        {"pos": tuple(c + Vector((-0.95, -0.7, 0.18))), "target": tuple(c + Vector((0, 0, -0.02))), "lens": 26},
+        {"pos": tuple(c + Vector((-0.74, -0.52, 0.14))), "target": tuple(c + Vector((0, 0, -0.05))), "lens": 24},
+        {"pos": tuple(c + Vector((-0.66, -0.47, 0.2))), "target": tuple(c + Vector((0, 0, -0.02))), "lens": 24},
         {"pos": tuple(c + Vector((-4.5, -7.0, 1.0))), "target": tuple(c + Vector((4, 4, -0.5))), "lens": 24},
         {"pos": tuple(c + Vector((-12.0, -21.0, 5.0))), "target": tuple(c + Vector((30, 20, -6))), "lens": 22}],
         ctx.n, breathe=0.5)
     # hold inside until "beam", then travel out: re-time the path so the first two points fill that span
     _retime_camera(scene, [1, f_beam + 4, f_out, ctx.n])
     core.add_glare(scene, threshold=0.9, size=8)
-    return {"sfx_events": {"glass-clink": f_lens, "beam-whoosh": f_beam}}
+    return {"sfx_events": {"glass-clink": f_lens, "beam-whoosh": f_reveal}}
 
 
 def _retime_camera(scene, marks):
